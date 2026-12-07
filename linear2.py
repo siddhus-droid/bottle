@@ -1,17 +1,19 @@
+
 import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-import numpy as np
 
 # Load dataset
 data = pd.read_csv("agriculture_irrigation_100.csv")
 
-# Select input and output
+# Input and output
 X = data[['Temperature', 'Humidity', 'Rainfall_mm']]
 y = data['SoilMoisture']
 
-# Split dataset
+# Split data
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
@@ -20,7 +22,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 model = LinearRegression()
 model.fit(X_train, y_train)
 
-# Prediction
+# Predict
 y_pred = model.predict(X_test)
 
 # Evaluation
@@ -29,6 +31,11 @@ print("MSE:", mean_squared_error(y_test, y_pred))
 print("RMSE:", np.sqrt(mean_squared_error(y_test, y_pred)))
 print("R2 Score:", r2_score(y_test, y_pred))
 
-# Predict new value
-print("Predicted Soil Moisture:",
-      model.predict([[30, 60, 10]])[0])
+# Graph: Actual vs Predicted
+plt.scatter(y_test, y_pred)
+plt.xlabel("Actual Soil Moisture")
+plt.ylabel("Predicted Soil Moisture")
+plt.title("Actual vs Predicted Soil Moisture")
+plt.plot([y_test.min(), y_test.max()],
+         [y_test.min(), y_test.max()], 'r--')
+plt.show()
